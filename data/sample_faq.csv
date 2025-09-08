@@ -1,0 +1,7 @@
+question,answer,language
+"What is artificial intelligence?","Artificial Intelligence (AI) is a branch of computer science that aims to create intelligent machines that can perform tasks that typically require human intelligence.","en"
+"कृत्रिम बुद्धिमत्ता क्या है?","कृत्रिम बुद्धिमत्ता (AI) कंप्यूटर विज्ञान की एक शाखा है जिसका उद्देश्य बुद्धिमान मशीनें बनाना है जो आमतौर पर मानव बुद्धि की आवश्यकता वाले कार्य कर सकती हैं।","hi"
+"What is machine learning?","Machine Learning is a subset of AI that enables computers to learn and improve from experience without being explicitly programmed.","en"
+"मशीन लर्निंग क्या है?","मशीन लर्निंग AI का एक उपसमुच्चय है जो कंप्यूटर को स्पष्ट रूप से प्रोग्राम किए बिना अनुभव से सीखने और सुधार करने में सक्षम बनाता है।","hi"
+"How does deep learning work?","Deep learning uses artificial neural networks with multiple layers to model and understand complex patterns in data.","en"
+"डीप लर्निंग कैसे काम करता है?","डीप लर्निंग डेटा में जटिल पैटर्न को मॉडल करने और समझने के लिए कई परतों के साथ कृत्रिम न्यूरल नेटवर्क का उपयोग करता है।","hi"
