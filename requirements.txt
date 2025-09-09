@@ -1,42 +1,40 @@
-# Core LangChain and AI packages
+# Core dependencies
+pandas>=1.5.0
+numpy>=1.24.0
+tqdm>=4.64.0
+chardet>=5.0.0
+
+# LangChain ecosystem
 langchain>=0.1.0
-langchain-community>=0.0.13
-langchain-core>=0.1.28
-langchain-text-splitters>=0.0.1
+langchain-community>=0.0.20
+langchain-huggingface>=0.0.1
 
-# Groq API client
-groq>=0.4.1
-
-# Vector database
+# Vector store and embeddings
 faiss-cpu>=1.7.4
+sentence-transformers>=2.2.2
 
-# Document processing
-pypdf>=3.17.4
+# PDF processing
 PyPDF2>=3.0.1
+pypdf>=3.0.1
 PyMuPDF>=1.23.0
-pandas>=2.1.4
-openpyxl>=3.1.2
 
-# OCR for image-based PDFs
+# OCR capabilities
 pytesseract>=0.3.10
 Pillow>=10.0.0
-pdf2image>=1.16.3
+pdf2image>=3.1.0
 
+# Groq API
+groq>=0.4.1
 
-# Language detection and processing
+# Language detection
 langdetect>=1.0.9
 
 # File watching
 watchdog>=3.0.0
 
-# Embeddings
-sentence-transformers>=2.2.2
+# Rich terminal interface
+rich>=13.0.0
 
-# Terminal interface
-rich>=13.7.0
-colorama>=0.4.6
-
-# Utilities
-python-dotenv>=1.0.0
-chardet==5.2.0
-tqdm==4.66.4
+# Web framework (if needed for future web interface)
+fastapi>=0.100.0
+uvicorn>=0.23.0

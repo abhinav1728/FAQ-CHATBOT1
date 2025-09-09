@@ -1,153 +1,226 @@
 # Advanced Multilingual FAQ Chatbot
 
-A powerful terminal-based multilingual FAQ chatbot using Groq + LLaMA-3-70B with automatic language detection and real-time knowledge base updates.
+A powerful multilingual FAQ chatbot powered by Groq's LLaMA-3-70B model with automatic PDF processing, OCR capabilities, and real-time file monitoring.
 
 ## Features
 
-- 🌍 **Multilingual Support**: Hindi, Tamil, Telugu, Kannada, Bengali + English
-- 🤖 **Groq + LLaMA-3-70B**: Advanced AI responses with streaming
-- 🔍 **FAISS Vector Search**: Fast semantic search across documents
-- 📁 **Auto Data Ingestion**: Automatically processes PDFs and CSVs from `./data/`
-- 👁️ **File Watching**: Real-time updates when files are added/modified
-- 🎯 **Language Detection**: Automatic detection and response in user's language
-- 💾 **Persistent Storage**: Vector embeddings saved to disk
-- 🔧 **Modular Architecture**: Clean, scalable code structure
+- **Multilingual Support**: Hindi, Tamil, Telugu, Kannada, Bengali, Punjabi, Gujarati, and English
+- **Automatic Language Detection**: Detects input language and responds accordingly
+- **PDF Processing with OCR**: Automatically processes both text-based and image-based PDFs
+- **Real-time File Monitoring**: Automatically updates knowledge base when files are added/modified
+- **FAISS Vector Search**: Fast semantic search through your documents
+- **Rich Terminal Interface**: Beautiful command-line interface with progress indicators
+- **Multiple File Formats**: Supports PDF, CSV, TXT, and Markdown files
+
+## Prerequisites
+
+### 1. Python Requirements
+- Python 3.8 or higher
+- pip package manager
+
+### 2. Tesseract OCR Installation
+
+#### Windows Installation (Recommended)
+
+**Option 1: Direct Download**
+1. Visit: https://github.com/UB-Mannheim/tesseract/wiki
+2. Download the Windows installer: `tesseract-ocr-w64-setup-5.3.3.20231005.exe` (or latest version)
+3. Run the installer as Administrator
+4. Choose installation directory (default: `C:\Program Files\Tesseract-OCR`)
+5. Select "Additional language data" if you need non-English languages
+6. Complete the installation
+
+**Option 2: Using Chocolatey**
+```powershell
+choco install tesseract
+```
+
+**Option 3: Using Scoop**
+```powershell
+scoop install tesseract
+```
+
+#### Add Tesseract to System PATH
+1. Open System Properties → Environment Variables
+2. Add to PATH: `C:\Program Files\Tesseract-OCR`
+3. Or run this PowerShell command as Administrator:
+```powershell
+$env:PATH += ";C:\Program Files\Tesseract-OCR"
+```
+
+#### Verify Installation
+```bash
+tesseract --version
+```
+
+### 3. Poppler (for PDF to Image conversion)
+The project includes Poppler binaries in the `poppler/` directory. No additional installation required.
 
 ## Installation
 
-1. **Install Dependencies**:
+### 1. Clone or Download the Project
+```bash
+git clone <repository-url>
+cd FAQ-CHATBOT-main
+```
+
+### 2. Create Virtual Environment (Recommended)
+```bash
+python -m venv venv
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # Linux/Mac
+```
+
+### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-2. **Create Data Directory** (if not exists):
-```bash
-mkdir data
+### 4. Set Up Groq API Key
+1. Get your API key from [Groq Console](https://console.groq.com/)
+2. Open `main.py` and replace the API key in the `Config` class:
+```python
+GROQ_API_KEY = "your_groq_api_key_here"
 ```
-
-3. **Add Your Documents**:
-   - Place PDF files in `./data/`
-   - Place CSV files in `./data/`
-   - Supported formats: `.pdf`, `.csv`, `.txt`, `.md`
 
 ## Usage
 
-### Start the Chatbot
+### 1. Prepare Your Data
+Place your documents in the `data/` folder:
+- **PDF files**: Both text-based and image-based PDFs (OCR will be applied automatically)
+- **CSV files**: FAQ data in CSV format
+- **Text files**: Plain text documents (.txt, .md)
+
+### 2. Run the Chatbot
 ```bash
 python main.py
 ```
 
-### Sample Interactions
+### 3. Start Chatting
+- Type your questions in any supported language
+- The chatbot will automatically detect the language and respond accordingly
+- Type `quit`, `exit`, or `bye` to end the session
 
-**English:**
+## Project Structure
+
 ```
-You: What is artificial intelligence?
-Assistant: Artificial Intelligence (AI) is a branch of computer science...
-```
-
-**Hindi:**
-```
-You: कृत्रिम बुद्धिमत्ता क्या है?
-Assistant: कृत्रिम बुद्धिमत्ता (AI) कंप्यूटर विज्ञान की एक शाखा है...
-```
-
-**Exit Commands:**
-- Type `quit`, `exit`, `bye`, or `q` to end the chat
-
-## Architecture
-
-### Core Components
-
-1. **LanguageDetector**: Auto-detects user input language
-2. **DocumentProcessor**: Handles PDF/CSV/text file ingestion with encoding detection
-3. **VectorStore**: FAISS-based vector storage with persistence
-4. **GroqLLM**: Integration with Groq's LLaMA-3-70B model
-5. **FileWatcher**: Real-time file monitoring for auto-updates
-6. **MultilingualChatbot**: Main orchestrator class
-
-### File Structure
-```
-├── main.py              # Complete chatbot implementation
-├── requirements.txt     # Python dependencies
-├── README.md           # This file
-├── data/               # Your documents (PDFs, CSVs)
+FAQ-CHATBOT-main/
+├── data/                          # Place your documents here
+│   ├── sample_document.txt
 │   ├── sample_faq.csv
-│   └── sample_document.pdf
-└── vector_store/       # Auto-generated FAISS index
-    ├── index.faiss
-    ├── index.pkl
-    └── file_hashes.json
+│   └── *.pdf files
+├── vector_store/                  # Auto-generated vector database
+│   ├── index.faiss
+│   ├── index.pkl
+│   └── file_hashes.json
+├── poppler/                       # PDF processing utilities
+├── main.py                        # Main application
+├── requirements.txt               # Python dependencies
+├── install_tesseract.md          # Tesseract installation guide
+└── README.md                      # This file
 ```
 
 ## Configuration
 
 Edit the `Config` class in `main.py` to customize:
 
-- **CHUNK_SIZE**: Document chunk size (default: 1000)
-- **CHUNK_OVERLAP**: Overlap between chunks (default: 200)
-- **MAX_TOKENS**: Max response tokens (default: 4000)
-- **TEMPERATURE**: Response creativity (default: 0.7)
+```python
+class Config:
+    GROQ_API_KEY = "your_api_key_here"
+    MODEL_NAME = "llama-3.3-70b-versatile"
+    DATA_DIR = "./data"
+    VECTOR_STORE_PATH = "./vector_store"
+    CHUNK_SIZE = 1000
+    CHUNK_OVERLAP = 200
+    MAX_TOKENS = 4000
+    TEMPERATURE = 0.7
+```
 
 ## Supported Languages
 
-| Language | Code | Native Name |
-|----------|------|-------------|
-| English  | en   | English     |
-| Hindi    | hi   | हिंदी       |
-| Tamil    | ta   | தமிழ்       |
-| Telugu   | te   | తెలుగు      |
-| Kannada  | kn   | ಕನ್ನಡ      |
-| Bengali  | bn   | বাংলা       |
+- **English** (en)
+- **Hindi** (hi) - हिंदी
+- **Tamil** (ta) - தமிழ்
+- **Telugu** (te) - తెలుగు
+- **Kannada** (kn) - ಕನ್ನಡ
+- **Bengali** (bn) - বাংলা
+- **Punjabi** (pa) - ਪੰਜਾਬੀ
+- **Gujarati** (gu) - ગુજરાતી
 
-## Advanced Features
+## Automatic Features
 
-### Automatic File Monitoring
-The chatbot automatically detects when files are added or modified in the `./data/` directory and updates the knowledge base without requiring a restart.
+### File Monitoring
+The chatbot automatically monitors the `data/` folder for:
+- New files added
+- Existing files modified
+- Automatic reprocessing and vector store updates
 
-### Encoding Detection
-Automatically detects file encodings (UTF-8, Latin-1, etc.) for robust file processing.
-
-### Vector Store Persistence
-FAISS indices are saved to disk and reloaded on startup for fast initialization.
-
-### Error Handling
-Comprehensive error handling for file processing, API calls, and vector operations.
-
-## API Integration
-
-The chatbot uses:
-- **Groq API** for LLaMA-3-70B inference
-- **HuggingFace Embeddings** for vector generation
-- **LangChain** for document processing and orchestration
-
-## Deployment Ready
-
-The modular architecture makes it easy to:
-- Deploy as a web API using FastAPI/Flask
-- Scale with multiple worker processes
-- Add authentication and rate limiting
-- Integrate with databases and external APIs
+### OCR Processing
+- Automatically detects image-based PDFs
+- Applies OCR using Tesseract
+- Supports multiple languages for OCR
+- Fallback to standard text extraction for text-based PDFs
 
 ## Troubleshooting
 
 ### Common Issues
 
-1. **Import Errors**: Ensure all dependencies are installed
-2. **API Errors**: Check Groq API key and internet connection
-3. **File Processing**: Verify file formats and permissions
-4. **Memory Issues**: Reduce CHUNK_SIZE for large documents
+**1. Tesseract not found error**
+```
+TesseractNotFoundError: tesseract is not installed
+```
+**Solution**: Install Tesseract OCR and add it to your system PATH (see installation instructions above)
 
-### Logs
-Check console output for detailed error messages and processing status.
+**2. Poppler not found error**
+```
+PDFInfoNotInstalledError: Unable to get page count
+```
+**Solution**: The project includes Poppler binaries. Ensure the `poppler/` folder exists in your project directory.
 
-## Contributing
+**3. Groq API errors**
+```
+AuthenticationError: Invalid API key
+```
+**Solution**: Verify your Groq API key is correct and has sufficient credits.
 
-The codebase is designed for easy extension:
-- Add new document loaders in `DocumentProcessor`
-- Extend language support in `Config.SUPPORTED_LANGUAGES`
-- Add new LLM providers in `GroqLLM` class
-- Implement additional vector stores in `VectorStore`
+**4. Import errors**
+```
+ModuleNotFoundError: No module named 'xyz'
+```
+**Solution**: Install missing dependencies:
+```bash
+pip install -r requirements.txt
+```
+
+### Performance Tips
+
+1. **Large PDF files**: OCR processing can be slow for large image-based PDFs
+2. **Memory usage**: Adjust `CHUNK_SIZE` in config for memory optimization
+3. **API limits**: Monitor your Groq API usage and rate limits
+
+## Development
+
+### Adding New Languages
+1. Add language code to `SUPPORTED_LANGUAGES` in `Config` class
+2. Add corresponding prompt in `LANGUAGE_PROMPTS`
+3. Test language detection accuracy
+
+### Extending File Support
+Modify the `DocumentProcessor.process_file()` method to handle additional file formats.
 
 ## License
 
-MIT License - Feel free to use and modify for your projects.
+This project is open source. Please check the license file for details.
+
+## Support
+
+For issues and questions:
+1. Check the troubleshooting section above
+2. Verify all prerequisites are installed correctly
+3. Ensure your Groq API key is valid and has credits
+
+## Version History
+
+- **v1.0**: Initial release with multilingual support and OCR capabilities
+- **v1.1**: Added real-time file monitoring and improved error handling
+- **v1.2**: Enhanced PDF processing with automatic OCR fallback
